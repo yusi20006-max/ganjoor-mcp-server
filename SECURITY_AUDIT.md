@@ -2,15 +2,16 @@
 
 ## Latest automated result
 
-- Date: 2026-11-27
+- Date: 2026-11-28
 - Workflow: GitHub Actions, `Dependency Audit`
-- Run: https://github.com/yusi20006-max/ganjoor-mcp-server/actions/runs/45947937136
-- Runtime: Node.js 22.23.5, npm 10.9.9
-- Install result: `npm ci` installed and audited 110 packages
+- Run: https://github.com/yusi20006-max/ganjoor-mcp-server/actions/runs/45986243017
+- Runtime: Node.js 22 (GitHub-hosted runner)
+- Install result: `npm ci` completed successfully
 - Audit command: `npm audit --audit-level=moderate`
-- Result: **0 vulnerabilities**
+- Result: **0 vulnerabilities** (audit job passed)
+- Validation in the same run: typecheck, build, and offline MCP test suite all passed.
 
-The same workflow run also passed typecheck, build, and the offline MCP test suite. The dependency audit is scheduled weekly and runs on pull requests and pushes to `main`.
+The dependency audit runs on pull requests and pushes to `main`, and is scheduled weekly. This is automated dependency evidence, not a complete manual application-security assessment.
 
 ## Scope and limitations
 
