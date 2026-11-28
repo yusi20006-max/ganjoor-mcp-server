@@ -12,7 +12,8 @@ integrating with this MCP server.
 
 Please report privately. Do **not** open a public issue for a security report.
 
-- **Preferred:** email the security contact below.
+- **Preferred:** use GitHub’s private vulnerability reporting flow from the repository Security tab (Report a vulnerability), if enabled.
+- If private reporting is unavailable, contact the repository owner through their GitHub profile and request a private security-reporting channel. Do not include exploit details in a public issue.
 
 Include the affected file or component, a minimal reproduction, the impact as you understand it,
 and any fix you have in mind.
