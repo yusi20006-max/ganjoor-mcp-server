@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![VERSION: 0.1.0](.github/assets/pills/version.svg)]([CHANGELOG.md](https://www.npmjs.com/package/ganjoor-mcp-server))
+[![VERSION: 1.0.0](.github/assets/pills/version.svg)](https://www.npmjs.com/package/ganjoor-mcp-server)
 [![PLATFORM: Node >=18.17](.github/assets/pills/platform.svg)](package.json)
 [![LICENSE: MIT](.github/assets/pills/license.svg)](LICENSE)
 
@@ -19,7 +19,7 @@
 با این سرور، یک عامل می‌تواند شاعران و مجموعه‌های آن را مرور کند، اشعار و ابیات آن‌ها را مطالعه کند،
 وزن و قافیه را بررسی کند، ضبط‌های صوتی و شروح را پیدا کند و گراف افراد مرتبط با آن‌ها را بررسی کند.
 
-**۴۴ ابزار در حال حاضر موجود است و همهٔ آن‌ها فقط‌خواندنی هستند؛ برای استفاده به کلید API نیاز نیست.**
+**۴۵ ابزار در حال حاضر موجود است و همهٔ آن‌ها فقط‌خواندنی هستند؛ برای استفاده به کلید API نیاز نیست.**
 
 ---
 

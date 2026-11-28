@@ -14,6 +14,12 @@ releases, so unreleased work stays under `[Unreleased]` until the first tag is c
 
 ## [Unreleased]
 
+### Fixed
+
+- Align English and Persian tool-count documentation and version badge with the 1.0.0 metadata.
+- Extend the live smoke test to cover the category paper-source metadata tool.
+
+
 ### Added
 
 - Initial scaffold: repo-standard toolkit governance, LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CONVENTIONS, CHANGELOG
@@ -25,7 +31,6 @@ releases, so unreleased work stays under `[Unreleased]` until the first tag is c
 
 ### Added
 
-- Added to the official MCP registry for public access
 - Added to the official MCP registry for public access
 - Documentation for the server and its usage with new registry features
 
