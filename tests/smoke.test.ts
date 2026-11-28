@@ -28,6 +28,7 @@ const CASES: Array<{
   { tool: "ganjoor_list_category_poems", args: { cat_id: 24, page_size: 3 } },
   { tool: "ganjoor_get_category_geotags", args: { cat_id: 24 } },
   { tool: "ganjoor_get_category_people_graph", args: { cat_id: 24 } },
+  { tool: "ganjoor_get_category_paper_sources", args: { cat_id: 24 } },
 
   { tool: "ganjoor_search_poems", args: { term: "صبر", poet_id: 2, page_size: 3 } },
   // Semantic search is an optional upstream feature; disabled here is a valid outcome.
