@@ -10,7 +10,7 @@ const mock = http.createServer((req, res) => {
   if (req.url === "/api/ganjoor/cat/24/papersources") {
     res.writeHead(200);
     res.end(JSON.stringify(Array.from({ length: 102 }, (_, id) => ({
-      id, title: "Source " + id, author: "Editor " + id, url: id === 0 ? "javascript:alert(1)" : "https://example.org/" + id,
+      id, title: "Source " + id, author: "Editor " + id, url: id === 0 ? "javascript:alert(1)" : id === 1 ? "https://user:pass@example.org/1" : "https://example.org/" + id,
     }))));
   } else {
     res.writeHead(404);
@@ -44,7 +44,7 @@ try {
   const sources = data.paper_sources as Array<Record<string, unknown>>;
   assert.equal(sources.length, 100);
   assert.equal(sources[0].url, null, "non-http(s) source URLs are removed");
-  assert.equal(sources[1].url, "https://example.org/1");
+  assert.equal(sources[1].url, null, "credential-bearing URLs are removed");\n  assert.equal(sources[2].url, "https://example.org/2");\n  assert.equal(data.upstream_shape_valid, true);
   assert.deepEqual(requests, ["/api/ganjoor/cat/24/papersources"]);
   await client.close();
   await server.close();
