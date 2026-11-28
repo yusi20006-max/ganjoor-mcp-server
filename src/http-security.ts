@@ -30,3 +30,8 @@ export function createBearerAuthMiddleware(expectedToken: string) {
     next();
   };
 }
+
+/** Return safe health information without reflecting upstream response or exception data. */
+export function safeHealthPayload(upstreamOk: boolean): { status: "ok" | "degraded"; upstream: "ok" | "unavailable" } {
+  return upstreamOk ? { status: "ok", upstream: "ok" } : { status: "degraded", upstream: "unavailable" };
+}

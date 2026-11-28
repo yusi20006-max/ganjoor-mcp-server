@@ -13,10 +13,10 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Publish to MCP Registry (NPM, stdio)
-        uses: OtherVibes/mcp-publish-action@v1
+        uses: OtherVibes/mcp-publish-action@6a14dde3f1a2093b72f437ba93205a320ae60952 # v1
         with:
           name: io.github.yusi20006-max/ganjoor-mcp-server
           description: "Access to the Ganjoor archive of Persian classical poetry: poets, poems, metre and recitations"

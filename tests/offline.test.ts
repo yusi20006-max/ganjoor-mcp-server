@@ -31,6 +31,9 @@ async function run() {
           { vOrder: 2, text: "که عشق آسان نمود اول ولی افتاد مشکل‌ها", position: 1 }
         ]
       }));
+    } else if (req.url?.startsWith("/api/ganjoor/poem/999")) {
+      res.writeHead(500);
+      res.end("System.Exception: sensitive internal error details\nstack trace with secret marker");
     } else if (req.url?.startsWith("/api/ganjoor/poem/analysisrhyme")) {
       res.writeHead(200);
       res.end(JSON.stringify({ rhyme: "قافیه تستی" }));
@@ -94,6 +97,12 @@ async function run() {
     });
     console.log("ganjoor_find_similar_poems response:", JSON.stringify(resSimilar).slice(0, 150));
     assert.ok(!resSimilar.isError, "ganjoor_find_similar_poems should succeed with mock");
+
+    const resServerError = await client.callTool({ name: "ganjoor_get_poem_by_id", arguments: { poem_id: 999 } });
+    assert.ok(resServerError.isError, "upstream 500 should return a tool error");
+    const errorText = JSON.stringify(resServerError);
+    assert.ok(!errorText.includes("sensitive internal error"), "upstream 5xx details must not be reflected");
+    assert.ok(!errorText.includes("secret marker"), "upstream 5xx body must be suppressed");
 
     assert.ok(requestedUrls.length >= 4, "requests must be served by the local mock");
     assert.ok(requestedUrls.every((url) => url.startsWith("/api/ganjoor/")), "all test requests must hit local mock routes");

@@ -133,7 +133,8 @@ function buildErrorMessage(status: number, body: string, endpoint: string): stri
       return "Error: rate limited by api.ganjoor.net. Wait a few seconds and retry, and reduce the request rate.";
     default:
       if (status >= 500) {
-        return `Error: Ganjoor API server error (${status}) for ${endpoint}.${detail ? ` ${detail}` : ""} This is usually an upstream bug — try a related endpoint or retry later.`;
+        // Upstream server error bodies may contain stack traces, internal paths, or secrets.
+        return `Error: Ganjoor API server error (${status}) for ${endpoint}. Retry later.`;
       }
       return `Error: request to ${endpoint} failed with status ${status}.${detail ? ` ${detail}` : ""}`;
   }
@@ -173,9 +174,8 @@ function toTransportError(error: unknown, endpoint: string): GanjoorApiError {
       endpoint,
     );
   }
-  const message = error instanceof Error ? error.message : String(error);
   return new GanjoorApiError(
-    `Error: could not reach the Ganjoor API (${getApiBaseUrl()}) for ${endpoint}: ${message}. Check network connectivity and retry.`,
+    `Error: could not reach the configured Ganjoor API for ${endpoint}. Check network connectivity and retry.`,
     null,
     endpoint,
   );

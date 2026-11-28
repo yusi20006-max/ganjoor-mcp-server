@@ -17,6 +17,14 @@ services:
       # GANJOOR_API_BASE_URL: https://api.ganjoor.net
     ports:
       - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
     restart: unless-stopped
 
   # Interactive stdio transport, for MCP clients that launch the server themselves.
@@ -31,3 +39,11 @@ services:
       HTTP: "false"
     stdin_open: true
     tty: false
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128

@@ -18,7 +18,7 @@ import express, { type Request, type Response } from "express";
 
 import { API_BASE_URL, SERVER_NAME, SERVER_VERSION } from "./constants.js";
 import { createServer } from "./server.js";
-import { createBearerAuthMiddleware, requireHttpToken } from "./http-security.js";
+import { createBearerAuthMiddleware, requireHttpToken, safeHealthPayload } from "./http-security.js";
 
 /** Validate the upstream API is reachable before serving traffic. */
 async function checkUpstream(): Promise<void> {
@@ -34,11 +34,7 @@ async function checkUpstream(): Promise<void> {
       );
     }
   } catch (error) {
-    console.error(
-      `[ganjoor-mcp] Warning: could not reach ${API_BASE_URL} (${
-        error instanceof Error ? error.message : String(error)
-      }). Tools will still load.`,
-    );
+    console.error("[ganjoor-mcp] Warning: upstream API probe failed; tools may be unavailable.");
   }
 }
 
@@ -87,11 +83,12 @@ async function main(): Promise<void> {
       const probe = await fetch(`${API_BASE_URL}/api/ganjoor/poets`, {
         signal: AbortSignal.timeout(8000),
       });
-      res.json({ status: "ok", upstream: probe.ok ? "ok" : `status ${probe.status}` });
+      const payload = safeHealthPayload(probe.ok);
+      res.status(probe.ok ? 200 : 503).json(payload);
     } catch (error) {
       res.status(503).json({
         status: "degraded",
-        upstream: error instanceof Error ? error.message : String(error),
+        upstream: "unavailable",
       });
     }
   });

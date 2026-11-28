@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import express from "express";
 import { createServer } from "node:http";
-import { hasValidBearerToken, requireHttpToken, createBearerAuthMiddleware } from "../src/http-security.js";
+import { hasValidBearerToken, requireHttpToken, createBearerAuthMiddleware, safeHealthPayload } from "../src/http-security.js";
 
 const token = "0123456789abcdef0123456789abcdef";
 assert.equal(hasValidBearerToken(`Bearer ${token}`, token), true);
@@ -12,6 +12,8 @@ assert.equal(hasValidBearerToken(`Bearer ${token}x`, token), false);
 assert.equal(requireHttpToken(token), token);
 assert.throws(() => requireHttpToken(undefined), /requires MCP_AUTH_TOKEN/);
 assert.throws(() => requireHttpToken("short"), /at least 32 characters/);
+assert.deepEqual(safeHealthPayload(true), { status: "ok", upstream: "ok" });
+assert.deepEqual(safeHealthPayload(false), { status: "degraded", upstream: "unavailable" });
 
 const app = express();
 app.all("/mcp", createBearerAuthMiddleware(token), express.json({ limit: "1mb" }), (_req, res) => res.status(200).send("authorized"));
