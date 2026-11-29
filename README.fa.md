@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![VERSION: 1.0.0](.github/assets/pills/version.svg)](https://www.npmjs.com/package/ganjoor-mcp-server)
+[![VERSION: 1.0.0](.github/assets/pills/version.svg)](https://www.npmjs.com/package/@yusi20006-max/ganjoor-mcp-server)
 [![PLATFORM: Node >=18.17](.github/assets/pills/platform.svg)](package.json)
 [![LICENSE: MIT](.github/assets/pills/license.svg)](LICENSE)
 
@@ -45,7 +45,7 @@
 برای اجرا، Node.js نسخهٔ ۱۸٫۱۷ یا بالاتر نصب باید داشته باشد.
 
 ```bash
-npm install ganjoor-mcp-server
+npm install @yusi20006-max/ganjoor-mcp-server
 ```
 
 ### VS Code
@@ -55,7 +55,7 @@ npm install ganjoor-mcp-server
 برای نصب سرور Ganjoor MCP در فضای کاری VS Code، روی نشان زیر کلیک کنید. این کار به‌طور خودکار سرور را به
 پیکربندی `.vscode/mcp.json` شما اضافه می‌کند.
 
-[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22ganjoor-mcp-server%22%5D%2C%22env%22%3A%7B%7D%7D)
+[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40yusi20006-max%2Fganjoor-mcp-server%22%5D%2C%22env%22%3A%7B%7D%7D)
 
 یا این را به `.vscode/mcp.json` اضافه کنید:
 
@@ -66,7 +66,7 @@ npm install ganjoor-mcp-server
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {}
     }
@@ -85,7 +85,7 @@ code --add-mcp '{\"name\":\"ganjoor-mcp-server\",\"command\":\"npx\",\"args\":[\
 برای نصب سرور Ganjoor MCP در اپلیکیشن Claude Desktop یا Cursor، روی نشان زیر کلیک کنید. این کار به‌طور
 خودکار سرور را به پیکربندی MCP شما اضافه می‌کند.
 
-[![Install in Cursor](https://img.shields.io/badge/Install_in-Cursor-000000?style=flat-square&logoColor=white)](https://cursor.com/en/install-mcp?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdhbmpvb3ItbWNwLXNlcnZlciJdLCJlbnYiOnt9fQ==)
+[![Install in Cursor](https://img.shields.io/badge/Install_in-Cursor-000000?style=flat-square&logoColor=white)](https://cursor.com/en/install-mcp?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB5dXNpMjAwMDYtbWF4L2dhbmpvb3ItbWNwLXNlcnZlciJdLCJlbnYiOnt9fQ==)
 
 یا این را به فایل پیکربندی MCP خود اضافه کنید:
 
@@ -96,7 +96,7 @@ code --add-mcp '{\"name\":\"ganjoor-mcp-server\",\"command\":\"npx\",\"args\":[\
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {},
       "type": "local",
@@ -117,7 +117,7 @@ code --add-mcp '{\"name\":\"ganjoor-mcp-server\",\"command\":\"npx\",\"args\":[\
 استفاده کنید:
 
 ```bash
-claude mcp add io.github.yusi20006-max/ganjoor-mcp-server npx -y ganjoor-mcp-server
+claude mcp add io.github.yusi20006-max/ganjoor-mcp-server npx -y @yusi20006-max/ganjoor-mcp-server
 ```
 </details>
 
@@ -136,7 +136,7 @@ claude mcp add io.github.yusi20006-max/ganjoor-mcp-server npx -y ganjoor-mcp-ser
 ```toml
 [mcp_servers.io.github.yusi20006-max/ganjoor-mcp-server]
 command = "npx"
-args = ["-y", "ganjoor-mcp-server"]
+args = ["-y", "@yusi20006-max/ganjoor-mcp-server"]
 ```
 
 برای اطلاعات بیشتر، [مستندات MCP در Codex](https://github.com/openai/codex/blob/main/codex-rs/config.md#mcp_servers) را ببینید.
@@ -164,7 +164,7 @@ args = ["-y", "ganjoor-mcp-server"]
       "command": [
         "npx",
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "enabled": true
     }
@@ -198,7 +198,7 @@ GitHub Copilot CLI هم از راه تعاملی و هم از راه فایل پ
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {},
       "type": "local",
@@ -226,7 +226,7 @@ GitHub Copilot CLI هم از راه تعاملی و هم از راه فایل پ
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {},
       "type": "local",
