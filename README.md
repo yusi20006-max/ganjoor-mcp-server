@@ -305,7 +305,7 @@ npm run inspector
 ---
 
 ## Docker
-See [HTTP Deployment Security](HTTP_DEPLOYMENT_SECURITY.md) for supported exposure modes, bearer-token handling, reverse-proxy requirements, and Origin-check limitations.
+See [Deployment Security](DEPLOYMENT_SECURITY.md) for supported exposure modes, bearer-token handling, reverse-proxy requirements, and Origin-check limitations.
 
 
 A multi-stage `Dockerfile` and a `docker-compose.yml` are included. The image is built on
@@ -354,7 +354,7 @@ To run the server through Docker instead of a local Node install:
 
 ## Configuration
 
-All settings are environment variables; none are required.
+Settings are environment variables. HTTP mode requires `MCP_AUTH_TOKEN` (at least 32 characters); stdio mode does not require it.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -363,6 +363,7 @@ All settings are environment variables; none are required.
 | `HOST` | `127.0.0.1` | HTTP bind address. |
 | `ALLOWED_ORIGINS` | *(empty)* | Extra allowed `Origin` values, comma-separated. Origin checks are not authentication. |
 | `MCP_AUTH_TOKEN` | *(required in HTTP mode)* | Bearer token, minimum 32 characters. Required for every HTTP MCP request. |
+| `GANJOOR_MAX_RESPONSE_BYTES` | `5242880` (5 MiB) | Maximum upstream HTTP response body size; invalid values fall back to 5 MiB. |
 | `GANJOOR_API_BASE_URL` | `https://api.ganjoor.net` | Upstream API base URL — point at a local RMuseum instance for development. |
 | `GANJOOR_SITE_BASE_URL` | `https://ganjoor.net` | Front-end base used to build clickable links. |
 
