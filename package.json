@@ -1,5 +1,5 @@
 {
-  "name": "ganjoor-mcp-server",
+  "name": "@yusi20006-max/ganjoor-mcp-server",
   "version": "1.0.0",
   "mcpName": "io.github.yusi20006-max/ganjoor-mcp-server",
   "description": "MCP server for the Ganjoor (گنجور) Persian classical poetry API at https://ganjoor.net",
