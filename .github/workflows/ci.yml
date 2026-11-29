@@ -37,3 +37,6 @@ jobs:
 
     - name: Run Offline Tests
       run: npm run test:offline
+
+    - name: Test upstream response-size limit
+      run: npm run test:response-size

@@ -18,6 +18,13 @@ export const CHARACTER_LIMIT = 25_000;
 /** Default request timeout in milliseconds. */
 export const REQUEST_TIMEOUT_MS = 30_000;
 
+/** Maximum upstream HTTP response size, in bytes (5 MiB). Invalid configuration falls back safely. */
+const configuredResponseLimit = Number(process.env.GANJOOR_MAX_RESPONSE_BYTES);
+export const MAX_UPSTREAM_RESPONSE_BYTES =
+  Number.isSafeInteger(configuredResponseLimit) && configuredResponseLimit >= 1024
+    ? configuredResponseLimit
+    : 5 * 1024 * 1024;
+
 /** Upstream caps PageSize at 1000; keep our own limit at or below that. */
 export const MAX_PAGE_SIZE = 100;
 

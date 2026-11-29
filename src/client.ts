@@ -1,4 +1,4 @@
-import { getApiBaseUrl, REQUEST_TIMEOUT_MS } from "./constants.js";
+import { getApiBaseUrl, MAX_UPSTREAM_RESPONSE_BYTES, REQUEST_TIMEOUT_MS } from "./constants.js";
 import type { PagedList } from "./types.js";
 
 /**
@@ -96,7 +96,7 @@ async function request<T>(url: string, endpoint: string): Promise<T> {
 }
 
 async function handleResponse<T>(response: Response, endpoint: string): Promise<T> {
-  const body = await response.text();
+  const body = await readResponseTextBounded(response, endpoint);
 
   if (!response.ok) {
     throw new GanjoorApiError(
@@ -179,6 +179,35 @@ function toTransportError(error: unknown, endpoint: string): GanjoorApiError {
     null,
     endpoint,
   );
+}
+
+/** Read upstream bodies incrementally and fail closed when the configured byte cap is exceeded. */
+export async function readResponseTextBounded(response: Response, endpoint: string): Promise<string> {
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > MAX_UPSTREAM_RESPONSE_BYTES) {
+        await reader.cancel("Upstream response size limit exceeded").catch(() => undefined);
+        throw new GanjoorApiError(
+          `Error: upstream response exceeded the configured ${MAX_UPSTREAM_RESPONSE_BYTES}-byte limit for ${endpoint}. Narrow the request or adjust GANJOOR_MAX_RESPONSE_BYTES for a trusted deployment.`,
+          502,
+          endpoint,
+        );
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
+    return text;
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 /** Convert any thrown value into an actionable message for the agent. */
