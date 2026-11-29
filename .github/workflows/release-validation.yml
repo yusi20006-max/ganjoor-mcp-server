@@ -15,6 +15,7 @@ on:
       - tests/**
       - evaluation/**
       - .github/workflows/release-validation.yml
+      - .github/workflows/mcp-publish.yml
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Lint GitHub Actions workflow files
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/*.yml
       - name: Validate version and package metadata
         run: |
           node --input-type=module <<'NODE'
