@@ -136,8 +136,9 @@ Notes:
           items_count: z
             .number()
             .int()
+            .max(1000)
             .default(20)
-            .describe("How many results to return. 0 or less returns all."),
+            .describe("How many results to return. 0 or less returns all; positive values are capped at 1000."),
           response_format: ResponseFormatSchema,
         })
         .strict(),
