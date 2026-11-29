@@ -305,24 +305,29 @@ npm run inspector
 ---
 
 ## Docker
-See [HTTP Deployment Security](HTTP_DEPLOYMENT_SECURITY.md) for supported exposure modes, bearer-token handling, reverse-proxy requirements, and Origin-check limitations.
+See [Deployment Security](DEPLOYMENT_SECURITY.md) for supported exposure modes, bearer-token handling, reverse-proxy requirements, and Origin-check limitations.
 
 
 A multi-stage `Dockerfile` and a `docker-compose.yml` are included. The image is built on
 `node:22-alpine` and contains only the compiled output and production dependencies.
 
 ```bash
-docker compose up --build
+# Create a private .env with a randomly generated token (permissions: owner only).
+umask 077
+printf 'MCP_AUTH_TOKEN=%s\nGANJOOR_MAX_RESPONSE_BYTES=5242880\n' "$(openssl rand -hex 32)" > .env
+docker compose up --build -d
+curl -fsS http://127.0.0.1:3000/health
 ```
 
-Compose requires an `MCP_AUTH_TOKEN` environment variable and binds the published port to host loopback
-(`127.0.0.1:3000`). Generate a token with `openssl rand -hex 32`. The container binds internally to
-`0.0.0.0`, but external access is limited by the host port binding and bearer auth. For direct Docker
-runs, pass the token securely and avoid publishing the port publicly:
+Compose requires a strong `MCP_AUTH_TOKEN` (32+ characters), binds the published port to host loopback
+(`127.0.0.1:3000`), and runs with a read-only filesystem and other container restrictions. Keep the
+generated `.env` private and never commit it. See [Deployment Security](DEPLOYMENT_SECURITY.md) for
+production exposure requirements. For direct Docker runs, pass the token securely and avoid publishing
+the port publicly:
 
 ```bash
 docker build -t ganjoor-mcp .
-docker run --rm -p 127.0.0.1:3000:3000 -e HTTP=true -e HOST=0.0.0.0 \\
+docker run --rm -p 127.0.0.1:3000:3000 -e HTTP=true -e HOST=0.0.0.0 \
   -e MCP_AUTH_TOKEN="$(openssl rand -hex 32)" ganjoor-mcp
 ```
 
@@ -354,7 +359,7 @@ To run the server through Docker instead of a local Node install:
 
 ## Configuration
 
-All settings are environment variables; none are required.
+Settings are environment variables. HTTP mode requires `MCP_AUTH_TOKEN` (at least 32 characters); stdio mode does not require it.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -363,6 +368,7 @@ All settings are environment variables; none are required.
 | `HOST` | `127.0.0.1` | HTTP bind address. |
 | `ALLOWED_ORIGINS` | *(empty)* | Extra allowed `Origin` values, comma-separated. Origin checks are not authentication. |
 | `MCP_AUTH_TOKEN` | *(required in HTTP mode)* | Bearer token, minimum 32 characters. Required for every HTTP MCP request. |
+| `GANJOOR_MAX_RESPONSE_BYTES` | `5242880` (5 MiB) | Maximum upstream HTTP response body size; invalid values fall back to 5 MiB. |
 | `GANJOOR_API_BASE_URL` | `https://api.ganjoor.net` | Upstream API base URL — point at a local RMuseum instance for development. |
 | `GANJOOR_SITE_BASE_URL` | `https://ganjoor.net` | Front-end base used to build clickable links. |
 
