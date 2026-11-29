@@ -10,6 +10,7 @@ on:
       - README.md
       - README.fa.md
       - LICENSE
+      - CHANGELOG.md
       - src/**
       - tests/**
       - evaluation/**
