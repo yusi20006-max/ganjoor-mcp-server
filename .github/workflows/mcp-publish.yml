@@ -22,5 +22,5 @@ jobs:
           description: "Access to the Ganjoor archive of Persian classical poetry: poets, poems, metre and recitations"
           version: "1.0.0"
           registry_type: npm
-          identifier: @yusi20006-max/ganjoor-mcp-server
+          identifier: "@yusi20006-max/ganjoor-mcp-server"
           transport_type: stdio
