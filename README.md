@@ -312,17 +312,22 @@ A multi-stage `Dockerfile` and a `docker-compose.yml` are included. The image is
 `node:22-alpine` and contains only the compiled output and production dependencies.
 
 ```bash
-docker compose up --build
+# Create a private .env with a randomly generated token (permissions: owner only).
+umask 077
+printf 'MCP_AUTH_TOKEN=%s\nGANJOOR_MAX_RESPONSE_BYTES=5242880\n' "$(openssl rand -hex 32)" > .env
+docker compose up --build -d
+curl -fsS http://127.0.0.1:3000/health
 ```
 
-Compose requires an `MCP_AUTH_TOKEN` environment variable and binds the published port to host loopback
-(`127.0.0.1:3000`). Generate a token with `openssl rand -hex 32`. The container binds internally to
-`0.0.0.0`, but external access is limited by the host port binding and bearer auth. For direct Docker
-runs, pass the token securely and avoid publishing the port publicly:
+Compose requires a strong `MCP_AUTH_TOKEN` (32+ characters), binds the published port to host loopback
+(`127.0.0.1:3000`), and runs with a read-only filesystem and other container restrictions. Keep the
+generated `.env` private and never commit it. See [Deployment Security](DEPLOYMENT_SECURITY.md) for
+production exposure requirements. For direct Docker runs, pass the token securely and avoid publishing
+the port publicly:
 
 ```bash
 docker build -t ganjoor-mcp .
-docker run --rm -p 127.0.0.1:3000:3000 -e HTTP=true -e HOST=0.0.0.0 \\
+docker run --rm -p 127.0.0.1:3000:3000 -e HTTP=true -e HOST=0.0.0.0 \
   -e MCP_AUTH_TOKEN="$(openssl rand -hex 32)" ganjoor-mcp
 ```
 
