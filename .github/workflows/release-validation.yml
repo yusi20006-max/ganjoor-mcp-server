@@ -41,6 +41,7 @@ jobs:
           if (pkg.version !== server.version || server.packages[0].version !== server.version) throw new Error('Version mismatch');
           if (!pkg.repository.url.includes('yusi20006-max/ganjoor-mcp-server') || server.repository.url !== 'https://github.com/yusi20006-max/ganjoor-mcp-server') throw new Error('Repository URL mismatch');
           if (!pkg.bin['ganjoor-mcp-server'] || pkg.main !== pkg.bin['ganjoor-mcp-server']) throw new Error('CLI entrypoint mismatch');
+          if (server.packages[0].identifier !== '@yusi20006-max/ganjoor-mcp-server') throw new Error('npm package identifier mismatch');
           console.log('Release metadata verified:', pkg.version);
           NODE
       - run: npm run typecheck

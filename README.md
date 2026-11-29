@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![VERSION: 1.0.0](.github/assets/pills/version.svg)](https://www.npmjs.com/package/ganjoor-mcp-server)
+[![VERSION: 1.0.0](.github/assets/pills/version.svg)](https://www.npmjs.com/package/@yusi20006-max/ganjoor-mcp-server)
 [![PLATFORM: Node >=18.17](.github/assets/pills/platform.svg)](package.json)
 [![LICENSE: MIT](.github/assets/pills/license.svg)](LICENSE)
 [![Ganjoor on mcprush](https://mcprush.com/badge/ganjoor-mcp/score.svg)](https://mcprush.com/to/ganjoor-mcp?ref=badge)
@@ -48,7 +48,7 @@ related-people and family-tree graphs.
 Requires Node.js 18.17 or newer.
 
 ```bash
-npm install ganjoor-mcp-server # for locally installed stdio transport. no need if using VS Code or Claude Desktop / Cursor.
+npm install @yusi20006-max/ganjoor-mcp-server # for locally installed stdio transport. no need if using VS Code or Claude Desktop / Cursor.
 ```
 
 ### VS Code
@@ -58,7 +58,7 @@ npm install ganjoor-mcp-server # for locally installed stdio transport. no need 
 Just click the badge below to install the Ganjoor MCP server in your VS Code workspace. It will
   automatically add the server to your `.vscode/mcp.json` config.
 
-[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22ganjoor-mcp-server%22%5D%2C%22env%22%3A%7B%7D%7D)
+[![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40yusi20006-max%2Fganjoor-mcp-server%22%5D%2C%22env%22%3A%7B%7D%7D)
 
 
 Or add to `.vscode/mcp.json`:
@@ -70,7 +70,7 @@ Or add to `.vscode/mcp.json`:
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {}
     }
@@ -88,7 +88,7 @@ code --add-mcp '{\"name\":\"io.github.yusi20006-max/ganjoor-mcp-server\",\"comma
 
 Just click the badge below to install the Ganjoor MCP server in your Claude Desktop or Cursor app. It will automatically add the server to your MCP config.
 
-[![Install in Cursor](https://img.shields.io/badge/Install_in-Cursor-000000?style=flat-square&logoColor=white)](https://cursor.com/en/install-mcp?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdhbmpvb3ItbWNwLXNlcnZlciJdLCJlbnYiOnt9fQ==)
+[![Install in Cursor](https://img.shields.io/badge/Install_in-Cursor-000000?style=flat-square&logoColor=white)](https://cursor.com/en/install-mcp?name=io.github.yusi20006-max%2Fganjoor-mcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB5dXNpMjAwMDYtbWF4L2dhbmpvb3ItbWNwLXNlcnZlciJdLCJlbnYiOnt9fQ==)
 
 Or add to your MCP config file:
 
@@ -99,7 +99,7 @@ Or add to your MCP config file:
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {},
       "type": "local",
@@ -119,7 +119,7 @@ Or add to your MCP config file:
 Use the Claude Code CLI to add the io.github.yusi20006-max/ganjoor-mcp-server MCP server:
 
 ```bash
-claude mcp add io.github.yusi20006-max/ganjoor-mcp-server npx -y ganjoor-mcp-server
+claude mcp add io.github.yusi20006-max/ganjoor-mcp-server npx -y @yusi20006-max/ganjoor-mcp-server
 ```
 </details>
 
@@ -137,7 +137,7 @@ Create or edit the configuration file `~/.codex/config.toml` and add:
 ```toml
 [mcp_servers.ganjoor-mcp-server]
 command = "npx"
-args = ["-y", "ganjoor-mcp-server"]
+args = ["-y", "@yusi20006-max/ganjoor-mcp-server"]
 ```
 
 For more information, see the [Codex MCP documentation](https://github.com/openai/codex/blob/main/codex-rs/config.md#mcp_servers).
@@ -163,7 +163,7 @@ Follow the MCP Servers [documentation](https://opencode.ai/docs/mcp-servers/). F
       "command": [
         "npx",
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "enabled": true
     }
@@ -197,7 +197,7 @@ GitHub Copilot CLI supports adding MCP servers interactively and through a confi
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {},
       "type": "local",
@@ -224,7 +224,7 @@ GitHub Copilot Coding Agent can use MCP servers to extend its capabilities. Use 
       "command": "npx",
       "args": [
         "-y",
-        "ganjoor-mcp-server"
+        "@yusi20006-max/ganjoor-mcp-server"
       ],
       "env": {},
       "type": "local",
