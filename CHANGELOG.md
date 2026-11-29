@@ -14,6 +14,24 @@ releases, so unreleased work stays under `[Unreleased]` until the first tag is c
 
 ## [Unreleased]
 
+### Added
+
+- Release validation workflow for metadata, npm packaging dry-run, tests, and dependency audit.
+- Docker runtime validation covering security configuration, HTTP health/auth/Origin, MCP initialization, and graceful shutdown.
+- Deployment guide and private `.env.example` for hardened Compose startup.
+- 5 MiB default upstream response-body limit with safe configuration fallback.
+- Weekly Dependabot checks for npm dependencies and Docker base images.
+
+### Changed
+
+- npm package identifier moved to `@yusi20006-max/ganjoor-mcp-server` to avoid the already-published unscoped name.
+- README install instructions updated for the scoped package and secure Docker startup.
+
+### Security
+
+- Positive quoted-poem result counts capped at 1000 while preserving the documented all-results behavior.
+- Docker runtime verified as non-root with read-only root filesystem, dropped capabilities, no-new-privileges, tmpfs, PID limit, and loopback-only publishing.
+
 ### Fixed
 
 - Align English and Persian tool-count documentation and version badge with the 1.0.0 metadata.
